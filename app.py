@@ -114,23 +114,11 @@ def summarize_text(transcription, user_prompt=None):
         return f"Error generating summary: {str(e)}"
 
 # Save summary to Word
-# def save_summary_to_word(summary_text, filename):
-#     document = Document()
-#     document.add_heading("Session Summary", 0)
-#     document.add_paragraph(summary_text)
-#     file_path = f"/tmp/{filename}.docx"
-#     document.save(file_path)
-#     return file_path
-
 def save_summary_to_word(summary_text, filename):
     document = Document()
     document.add_heading("Session Summary", 0)
     document.add_paragraph(summary_text)
-
-    # Use a proper temporary directory for any OS
-    temp_dir = tempfile.gettempdir()
-    file_path = os.path.join(temp_dir, f"{filename}.docx")
-
+    file_path = f"/tmp/{filename}.docx"
     document.save(file_path)
     return file_path
 
@@ -169,3 +157,4 @@ if st.button("Transcribe and Summarize"):
                     file_name=f"{summary_filename}.docx",
                     mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                 )
+
